@@ -149,6 +149,24 @@ What is already done is listed at the end only as milestones; the commit history
     spacing, the identity pins), so it waits for the owner's eye (`LETTERS=redrawn` sheets) before any of it is
     adopted. In the confusion matrix it moves the dense loop heads apart (medial fa/mim 0.28 to 0.29, medial
     mim/heh 0.25 to 0.29 at the roundel pen; initial fa/heh above 0.3).
+- [r] **Drafts from a letter swarm (20 December), behind `alts.drafts`, off unless named.** Fifteen designers each
+  redrew one weak form with one construction, judged beside today's letter at the roundel and line pens. Ten were
+  stopped. Sheets: `LETTERS=drafts npx vitest run tests/letters.test.ts`.
+  - `mim-fin`: a closed round head with an open eye and a long straight tail. The isolated mim keeps today's form: the
+    table draws it as the final one, and this head on its own came within 0.22 of the isolated heh.
+  - `tah`: initial and medial, a loop on the line with its eye open, the stem from its left at the alif's height
+    (today's stands a quarter taller). A drafted tah keeps its own stem under the drafted stems.
+  - `ya-returning`: the returning ya (an S down from the join, a long flat return under the word). A style, not a fix.
+  - Held, not proposed: `heh-med-eyes` (the classical two eyes; heavy in words, but the only medial heh that moved away
+    from mim, 0.248 to 0.272) and `waw-fin-neck` (a smooth neck; short tail, and nearer final fa and ya, 0.33).
+  - What did not work, for the next attempt: true circles in dot proportions came out mechanical (nun); an eye offset
+    by half a nib came out as blobs (final and isolated heh, initial fa); ruler and compass came out stiff (lam-alif,
+    medial fa); a lower nib angle to thin a loop's walls closed the eye; described from words alone, both ains lost
+    their head (final read as ى, isolated as ح), so start from the current drawing; and smaller, rounder heads drift
+    towards their neighbours (medial mim towards ba, nun and ya). Initial fa against heh, the closest pair, is open.
+  - The harness: `tests/letter-candidate.test.ts` (`CANDIDATE=dir`) lays a candidate over the table and checks every
+    position at the roundel, line and tile pens, so a form drawn for another (an isolated mim drawn as the final one)
+    is caught.
 
 ## Thuluth composition and roundels
 

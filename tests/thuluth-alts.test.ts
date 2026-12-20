@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { Form, GlyphDef, SkelPt, ThuluthAlts, ThuluthStyle } from '../src/script/thuluth';
 import { FAM, LAM_ALIF, ROUNDEL_PEN, TILE_PEN, isLetter, muhammadAt, nibPolys, parseVowels, sampleStroke, thuluth } from '../src/script/thuluth'; // prettier-ignore
 import { ALT_FIXES, CHOSEN, RECOMMENDED } from '../src/script/thuluth/alts';
+import { LETTER_DRAFTS } from '../src/script/thuluth/drafts';
 import { confusionMatrix } from '../src/script/thuluth/checker';
 import { cleanOutline } from '../src/script/thuluth/outline';
 import { buildRoundel, inkGap, roundelPieces, STEM_CLEAR, strokeQuads } from '../src/script/thuluth/roundel';
@@ -22,6 +23,7 @@ const TEXTS = [
 const ALTS: ThuluthAlts[] = [
   { stems: 'a' }, { stems: 'b' }, { stems: 'c' }, { muhammad: 'a' }, { muhammad: 'b' }, { muhammad: 'c' }, { fixes: true },
   ...ALT_FIXES.map(f => ({ fixes: [f] })), RECOMMENDED, { stems: 'c', muhammad: 'b', fixes: true }, CHOSEN, { redrawn: true }, { ...CHOSEN, redrawn: true },
+  ...LETTER_DRAFTS.map(d => ({ drafts: [d] })), { ...CHOSEN, drafts: LETTER_DRAFTS },
 ]; // prettier-ignore
 
 describe('alternatives are off unless asked for', () => {
@@ -145,6 +147,7 @@ describe('the recommended and the chosen alternatives read no worse than today',
     ['chosen', CHOSEN],
     ['redrawn', { redrawn: true }],
     ['chosen and redrawn', { ...CHOSEN, redrawn: true }],
+    ['every draft', { drafts: LETTER_DRAFTS }],
   ] as const)
     // prettier-ignore
     for (const [pn, pen] of [

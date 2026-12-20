@@ -1,5 +1,6 @@
 // Drafted alternative letterforms (ThuluthStyle.alts), for the owner to judge beside the current ones. Nothing here is
 // drawn unless a style asks for it: the letter table and the ligatures are as before when `alts` is unset.
+import { draftForms } from './drafts';
 import { ALLAH_HEH, ALLAH_LAM, ALLAH_LAM_INI, ALLAH_REDRAWN, REDRAWN_FIXES } from './fixes';
 import type { Family, Form, GlyphDef, SkelPt, StrokeDef, ThuluthAlts } from './types';
 
@@ -364,5 +365,8 @@ export function altForms(alts: ThuluthAlts, base: Forms, nib = 1.6, body = 1.45)
   if (alts.redrawn) add(REDRAWN_FIXES);
   if (alts.stems) add(stemForms(alts.stems, fixed, nib, body));
   if (alts.muhammad) add(muhammadForms(alts.muhammad));
+  // the drafted letters last: each is a whole drawing (a drafted tah keeps its own stem and head under the drafted
+  // stems)
+  if (alts.drafts?.length) add(draftForms(alts.drafts));
   return out;
 }

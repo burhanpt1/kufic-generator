@@ -82,7 +82,11 @@ export interface ThuluthAlts {
    *  medial hah drawn smaller, the mims as small loops on the line, the seen's three pointed teeth, the medial heh a
    *  quarter larger, the final heh lower, and the name of God as two straight lams with a small round heh. */
   redrawn?: boolean;
+  /** Letters drafted by the swarm of 20 December 2026 (drafts.ts), by name; none unless named. */
+  drafts?: readonly LetterDraft[];
 }
+/** The drafted letters (drafts.ts DRAFTS). */
+export type LetterDraft = 'mim-fin' | 'tah' | 'ya-returning' | 'heh-med-eyes' | 'waw-fin-neck';
 /** The audit's corrections, by letter and form (alts.ts ALT_FIXES). */
 export type AltFix = 'kaf-med' | 'kaf-iso' | 'dal-fin' | 'qaf-end' | 'fa-qaf-room';
 

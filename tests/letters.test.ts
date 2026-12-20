@@ -6,6 +6,7 @@
 //   LETTERS=audit       audit-sheet.png, audit-words-sheet.png (and both again with the recommended set)
 //   LETTERS=fixes       audit-fixes-sheet.png: the audit's corrections, before and after
 //   LETTERS=redrawn     redrawn-sheet.png: the letters redrawn for the dense roundels (alts.redrawn), beside today's
+//   LETTERS=drafts      drafts-sheet.png (and -line): the swarm's drafted letters (alts.drafts), each beside today's
 //   LETTERS=roundels    roundels-before-after.png: two roundels, current and recommended
 //   LETTERS=confusion   confusion.txt: the rasm confusion matrix with LETTERS_ALTS (JSON) against today's
 //   LETTERS=probe       LETTERS_SPEC, a JSON file of rows { label, alts, pen, words, window, skel }, for looking at
@@ -18,6 +19,7 @@ import type { Form, ThuluthStyle } from '../src/script/thuluth';
 import type { Thuluth } from '../src/script/thuluth';
 import { TILE_PEN, buildRoundel, roundelArt, thuluth } from '../src/script/thuluth';
 import { CHOSEN, RECOMMENDED } from '../src/script/thuluth/alts';
+import type { LetterDraft } from '../src/script/thuluth';
 import { confusionMatrix } from '../src/script/thuluth/checker';
 import { toPNG } from '../scripts/raster.mjs';
 import type { Cell } from './helpers/letters-sheet';
@@ -192,6 +194,32 @@ describe('letter sheets', () => {
       });
       const svg = sheet(rows.map(([label, alts]) => row(engine(pen, alts), label)), { cell: [420, 440], title: `The redrawn letters (alts.redrawn), ${pen} pen: today's, the redrawn set, and the redrawn set under the chosen drafts`, cols: cols.flatMap(([c]) => [c, '']) }); // prettier-ignore
       write(pen === 'roundel' ? 'redrawn-sheet.png' : 'redrawn-sheet-line.png', svg, 4400);
+    }
+  });
+
+  it.runIf(on('drafts'))("drafts-sheet: the drafted letters, each beside today's", () => {
+    const DRAFT_ROWS: [LetterDraft, string, [string, Form][], string[]][] = [
+      ['mim-fin', 'final mim\nclosed head, long tail', [['م', 'fin']], ['بسم', 'علم', 'قلم', 'رحيم', 'كريم']],
+      ['tah', 'tah, ini and med\nloop on the line', [['ط', 'ini'], ['ط', 'med']], ['طيب', 'بطل', 'قطر', 'خطر']],
+      ['ya-returning', 'final ya\nreturning (a style)', [['ي', 'fin']], ['علي', 'في', 'بني', 'نبي']],
+      ['heh-med-eyes', 'medial heh\ntwo eyes (held)', [['ه', 'med']], ['سهل', 'نهر', 'شهد', 'مهما']],
+      ['waw-fin-neck', 'final waw\nsmooth neck (held)', [['و', 'fin']], ['هو', 'نحو', 'عفو', 'يدعو']],
+    ]; // prettier-ignore
+    for (const pen of ['roundel', 'line'] as const) {
+      const cur = engine(pen),
+        rows = DRAFT_ROWS.flatMap(([name, label, forms, words]) => {
+          const th = engine(pen, { drafts: [name] }),
+            cells = (t: Thuluth) => [
+              ...forms.map(([c, f]) => glyphCell(t, c, f, { group: `${name}-alone`, label: `${c} ${f}` })!),
+              ...words.map(w => inkCell(t, w, { group: `${name}-words`, label: w })),
+            ];
+          return [
+            { label: 'today', cells: cells(cur) },
+            { label, cells: cells(th) },
+          ];
+        });
+      const svg = sheet(rows, { cell: [360, 330], labelW: 250, title: `Drafted letters (alts.drafts), ${pen} pen: today's letter above each draft` }); // prettier-ignore
+      write(pen === 'roundel' ? 'drafts-sheet.png' : 'drafts-sheet-line.png', svg, 2700);
     }
   });
 
