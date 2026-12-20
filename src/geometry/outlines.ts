@@ -157,6 +157,16 @@ function checkRing(ring: Ring, kind: string): Ring {
   return ring;
 }
 
+/** The centre and radius a free outline is normalised by: a point p of the outline as given sits at
+ *  ((p − centre) / r) × size in a region of that size. */
+export function freeFrame(P: Pt[]): { cx: number; cy: number; r: number } {
+  P = dedupe(P);
+  const b = bounds(P),
+    cx = (b.x0 + b.x1) / 2,
+    cy = (b.y0 + b.y1) / 2;
+  return { cx, cy, r: P.reduce((m, [x, y]) => Math.max(m, Math.hypot(x - cx, y - cy)), -Infinity) || 1 };
+}
+
 /** Centre on the bounding box, scale to max radius 1, orient counter-clockwise, start at the bottom-most corner.
  *  Throws a CompositionError for points that enclose nothing. */
 export function normaliseFree(P: Pt[], kind = 'free'): Ring {
