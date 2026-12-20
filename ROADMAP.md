@@ -170,12 +170,15 @@ What is already done is listed at the end only as milestones; the commit history
     as fa), final and medial ain (no better than today), a second medial fa (the lighter-walled one won).
   - The third wave matched the other positions of the letters redrawn and narrowed the widest heads. Proposed, off
     unless named: `tah-end` (isolated and final tah from the drafted initial and medial: the same loop and stem),
-    `hah-narrow` (initial and medial hah, jim, khah: the head 0.8 as wide, 0.9 as tall), `qaf-eye` (final and
-    isolated qaf: the head larger and lighter, its eye shows). Stopped: final and isolated fa (the head would not
-    open within the height allowed), isolated mim (clearing the isolated heh needed a long diagonal tail), initial mim
-    (closed on the line, it came out a small dark blob; open, an arch), final heh (lower and wider, it read as final
-    ain), and medial heh again: any loop hanging under the line meets medial mim's (0.18 to 0.26), so the next try
-    is an eye that straddles the line.
+    `hah-narrow` (hah, jim, khah: the head 0.8 as wide, 0.9 as tall; the fourth wave lowered the final, and so the
+    isolated, head to match), `fa-qaf-eye` (final and isolated fa and qaf, the eye open: qaf's head larger and
+    lighter, fa's widened sideways in the fourth wave). Stopped: isolated mim (clearing the isolated heh needed a
+    long diagonal tail), initial mim (closed on the line, it came out a small dark blob; open, an arch), final heh
+    (lower and wider, it read as final ain; with only its eye opened, the fourth wave's, no visible change).
+  - [!] Medial heh against medial mim (0.283 at the roundel pen) is the pair left. Four constructions failed: a
+    larger ear reads as fa's head; a loop hanging under the line meets mim's (0.18 to 0.26); a lower nib angle
+    closes the counters; one eye across the line clears the numbers (mim 0.367) but shows no eye in words and
+    reads as a hump or a hah. It wants a master example.
   - `mim-fin`: a closed round head with an open eye and a long straight tail. The isolated mim keeps today's form: the
     table draws it as the final one, and this head on its own came within 0.22 of the isolated heh.
   - `tah`: initial and medial, a loop on the line with its eye open, the stem from its left at the alif's height

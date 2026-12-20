@@ -99,7 +99,7 @@ export type LetterDraft =
   | 'mim-med'
   | 'tah-end'
   | 'hah-narrow'
-  | 'qaf-eye';
+  | 'fa-qaf-eye';
 /** The audit's corrections, by letter and form (alts.ts ALT_FIXES). */
 export type AltFix = 'kaf-med' | 'kaf-iso' | 'dal-fin' | 'qaf-end' | 'fa-qaf-room';
 
