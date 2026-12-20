@@ -117,7 +117,7 @@ describe('fill identity', () => {
   });
   it('line fills are the pinned ones', () => {
     expect(digest(cases(41, 40, 'lines', 110).map(c => placed(c.c)))).toBe(
-      '84eeaf602ec6fd7e007436c7bb7c82250e88dfb386fd6b114971d6ff50aa849b',
+      'c70e4469d1a7cfed4c92056d6dfaf2d97b3ca65893611a07742e8baff92500fa',
     );
   });
   const only = process.env.IDENTITY_ONLY;

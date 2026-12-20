@@ -68,7 +68,11 @@ describe('the space between words', () => {
       const off = cell(ti, 0, 0);
       GAPS.slice(1).forEach(gap => {
         const c = cell(ti, 0, gap);
-        if (c.g.wordClear != null) expect(c.g.wordClear, `${name}, ${gap} nib`).toBeGreaterThan(off.g.wordClear!);
+        // the words keep the gap, or stand further apart than without it: a lane often holds one pair of words, which
+        // without the option may happen to stand wide apart (the vocalised basmala's, 6.5 pens with the final mim of
+        // 20 December), so beating that one pair is not what the option promises
+        if (c.g.wordClear != null)
+          expect(c.g.wordClear >= gap * NIB - 0.15 || c.g.wordClear > off.g.wordClear!, `${name}, ${gap} nib: ${c.g.wordClear.toFixed(2)} against ${off.g.wordClear?.toFixed(2)} without`).toBe(true); // prettier-ignore
       });
     });
   }, 300_000);

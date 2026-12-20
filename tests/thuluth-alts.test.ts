@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { Form, GlyphDef, SkelPt, ThuluthAlts, ThuluthStyle } from '../src/script/thuluth';
 import { FAM, LAM_ALIF, ROUNDEL_PEN, TILE_PEN, isLetter, muhammadAt, nibPolys, parseVowels, sampleStroke, thuluth } from '../src/script/thuluth'; // prettier-ignore
 import { ALT_FIXES, CHOSEN, RECOMMENDED } from '../src/script/thuluth/alts';
-import { LETTER_DRAFTS } from '../src/script/thuluth/drafts';
+import { HELD_DRAFTS, LETTER_DRAFTS } from '../src/script/thuluth/drafts';
 import { confusionMatrix } from '../src/script/thuluth/checker';
 import { cleanOutline } from '../src/script/thuluth/outline';
 import { buildRoundel, inkGap, roundelPieces, STEM_CLEAR, strokeQuads } from '../src/script/thuluth/roundel';
@@ -147,7 +147,7 @@ describe('the recommended and the chosen alternatives read no worse than today',
     ['chosen', CHOSEN],
     ['redrawn', { redrawn: true }],
     ['chosen and redrawn', { ...CHOSEN, redrawn: true }],
-    ['every draft', { drafts: LETTER_DRAFTS }],
+    ['every proposed draft', { drafts: LETTER_DRAFTS.filter(d => !HELD_DRAFTS.includes(d)) }],
   ] as const)
     // prettier-ignore
     for (const [pn, pen] of [
@@ -315,5 +315,20 @@ describe('the redrawn set (alts.redrawn), for the dense roundels', () => {
       .placed.filter(isLetter);
     expect(top(c[1].g)).toBeGreaterThan(6);
     expect(top(c[3].g)).toBeLessThan(0.6 * top(c[2].g));
+  });
+});
+
+describe('the default drafts (owner, 20 December 2026)', () => {
+  it('are the final mim and the tah; none gives the letters of before, and other letters are as they were', () => {
+    const now = thuluth(ROUNDEL_PEN),
+      before = thuluth({ ...ROUNDEL_PEN, alts: { drafts: [] } }),
+      named = thuluth({ ...ROUNDEL_PEN, alts: { drafts: ['mim-fin', 'tah'] } });
+    expect(now.table).toEqual(named.table);
+    expect(now.glyphFor('م', 'fin')).not.toEqual(before.glyphFor('م', 'fin'));
+    // the isolated mim, drawn as the final one, keeps its form
+    expect(now.glyphFor('م', 'iso')).toEqual(before.glyphFor('م', 'iso'));
+    expect(now.glyphFor('ط', 'ini')).not.toEqual(before.glyphFor('ط', 'ini'));
+    expect(now.glyphFor('ط', 'med')).not.toEqual(before.glyphFor('ط', 'med'));
+    expect(now.renderLine('زينب')).toBe(before.renderLine('زينب'));
   });
 });

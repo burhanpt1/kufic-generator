@@ -106,9 +106,11 @@ What is already done is listed at the end only as milestones; the commit history
   - The initial heh was redone as a split, two-eyed form (`63c3861`). The medial heh is unchanged: a figure-of-eight
     came out too close to mim.
   - Source: refresh/HANDOVER.md, letters; `tests/thuluth-legibility.test.ts`.
-- [!] **The dense loop heads sit under the 0.3 confusion threshold.** These are fa and qaf, heh and mim, in initial
-  and medial position. The test holds each at its present distance, so they may move apart but never closer.
-  Initial fa/heh is the closest pair, at 0.18 (`tests/thuluth-legibility.test.ts`, confusion matrix).
+- [~] **The dense loop heads sit under the 0.3 confusion threshold.** Medial fa and qaf, heh and mim: at the roundel
+  pen their small loops close into dark knots. Today, over the roundel, line and tile pens, nine pairs sit under 0.3
+  (medial mim/heh 0.248, medial fa/heh 0.254, medial fa/mim 0.243 at their worst; initial fa/heh 0.288 at the tile
+  pen). The second-wave drafts below take that to one, medial mim/heh at 0.283 (roundel pen), every fa and qaf pair
+  at 0.325 or more. The test holds each pair at its present distance (`tests/thuluth-legibility.test.ts`).
 - [ ] **The final ya at ordinary size is still hand-drawn.** The only master instance is a great sweep (lab HANDOVER
       §11).
 - [ ] **The lab's "initial lam/tooth at 0.35" finding was never explained** (refresh/HANDOVER.md). The port has since
@@ -149,9 +151,20 @@ What is already done is listed at the end only as milestones; the commit history
     spacing, the identity pins), so it waits for the owner's eye (`LETTERS=redrawn` sheets) before any of it is
     adopted. In the confusion matrix it moves the dense loop heads apart (medial fa/mim 0.28 to 0.29, medial
     mim/heh 0.25 to 0.29 at the roundel pen; initial fa/heh above 0.3).
-- [r] **Drafts from a letter swarm (20 December), behind `alts.drafts`, off unless named.** Fifteen designers each
-  redrew one weak form with one construction, judged beside today's letter at the roundel and line pens. Ten were
-  stopped. Sheets: `LETTERS=drafts npx vitest run tests/letters.test.ts`.
+- [r] **Drafts from a letter swarm (20 December), behind `alts.drafts`.** Fifteen designers each redrew one weak form
+  with one construction, judged beside today's letter at the roundel and line pens; ten were stopped. The final mim
+  and the tah are the default since the owner chose them the same day (`DEFAULT_DRAFTS`; `drafts: []` gives the
+  letters of before); the rest are off unless named. Sheets: `LETTERS=drafts npx vitest run tests/letters.test.ts`.
+  - [!] With the final mim, one kasra on ruled lines in the vocalised basmala stays on the mim's tail (with innerGap;
+    one other is placed that was not, so the four layouts lose as many as before). The kasra wants a seat beside the
+    tail, or the tail a little shorter: both change a letter the owner chose. `tests/mark-lift.test.ts` keeps
+    measuring the lift on the letters of before.
+  - The second wave, the same day, edited today's drawings rather than redrawing them, after the first wave's
+    redrawn ains lost their heads. Proposed, off by default: `fa-ini` (the head on a short neck), `heh-ini` (its eyes
+    parted), `fa-med` (the head raised 0.3 on a visible neck, lighter walls, the eye open), `mim-med` (the hanging
+    loop larger, its eye open below the line). Fa and qaf share these drawings. Together they take the pairs under
+    0.3 from nine to one (above). Stopped: medial heh (a wider ear read as fa), final and medial ain (no better than
+    today), a second medial fa (the lighter-walled one won).
   - `mim-fin`: a closed round head with an open eye and a long straight tail. The isolated mim keeps today's form: the
     table draws it as the final one, and this head on its own came within 0.22 of the isolated heh.
   - `tah`: initial and medial, a loop on the line with its eye open, the stem from its left at the alif's height

@@ -10,7 +10,9 @@ import { thuluth } from '../src/script/thuluth/engine';
 import type { BuiltRoundel, RoundelOptions } from '../src/script/thuluth/roundel';
 import { buildRoundel, composeRoundel, finishRoundel, markReading, strokeQuads } from '../src/script/thuluth/roundel';
 
-const th = thuluth(thuluthStyleOf({ preset: 'roundel' })),
+// the counts below were measured on the letters of before 20 December: this tests the lift, not the letters (with the
+// final mim of 20 December one kasra on ruled lines stays on its tail, ROADMAP)
+const th = thuluth({ ...thuluthStyleOf({ preset: 'roundel' }), alts: { drafts: [] } }),
   BASMALA = 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ',
   PEN: RoundelOptions = { elongate: true, cross: true, kern: true, tries: 4, iters: 6000 },
   build = (how: RoundelOptions, frame = {}) => buildRoundel(th, { text: BASMALA, compose: { ...PEN, ...how }, frame })!;

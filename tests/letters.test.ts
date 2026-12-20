@@ -204,9 +204,13 @@ describe('letter sheets', () => {
       ['ya-returning', 'final ya\nreturning (a style)', [['ي', 'fin']], ['علي', 'في', 'بني', 'نبي']],
       ['heh-med-eyes', 'medial heh\ntwo eyes (held)', [['ه', 'med']], ['سهل', 'نهر', 'شهد', 'مهما']],
       ['waw-fin-neck', 'final waw\nsmooth neck (held)', [['و', 'fin']], ['هو', 'نحو', 'عفو', 'يدعو']],
+      ['fa-ini', 'initial fa, qaf\nhead on a neck', [['ف', 'ini'], ['ق', 'ini']], ['فتح', 'قلب', 'فيه', 'قمر']],
+      ['heh-ini', 'initial heh\neyes parted', [['ه', 'ini']], ['هو', 'هذا', 'هم', 'هي']],
+      ['fa-med', 'medial fa, qaf\nhead raised, eye open', [['ف', 'med'], ['ق', 'med']], ['سفر', 'نقل', 'يفتح', 'يقيم']],
+      ['mim-med', 'medial mim\neye open below', [['م', 'med']], ['سمع', 'علمت', 'شمس', 'يمين']],
     ]; // prettier-ignore
     for (const pen of ['roundel', 'line'] as const) {
-      const cur = engine(pen),
+      const cur = engine(pen, { drafts: [] }),
         rows = DRAFT_ROWS.flatMap(([name, label, forms, words]) => {
           const th = engine(pen, { drafts: [name] }),
             cells = (t: Thuluth) => [

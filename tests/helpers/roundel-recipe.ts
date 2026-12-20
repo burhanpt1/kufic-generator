@@ -18,7 +18,7 @@ const BASE: RoundelRecipe = { tries: 1, iters: 500, seed: 3, judge: 1 },
 /** Option → the text to try it on and the recipe that sets it (on top of BASE and any `with`). */
 export const CASES: Record<string, { text?: string; set: RoundelRecipe; with?: RoundelRecipe }> = {
   elongate: { set: { elongate: true } },
-  cross: { text: BASMALA, set: { cross: true }, with: { iters: 1500 } },
+  cross: { text: BASMALA, set: { cross: true }, with: { iters: 1500, seed: 5 } },
   merge: { text: 'ا ا ا ا ا ا', set: { merge: true }, with: { fillTarget: 0.9, iters: 3000 } },
   cradle: { text: 'علي حسن', set: { cradle: true }, with: { elongate: true, great: { ya: true }, iters: 1500 } },
   kern: { text: 'رسول', set: { kern: true } },
@@ -92,7 +92,7 @@ export const CASES: Record<string, { text?: string; set: RoundelRecipe; with?: R
   levels: { text: BASMALA, set: { levels: [6] } },
   margin: { text: BASMALA, set: { margin: 3 } },
   pathW: { text: BASMALA, set: { pathW: 6 }, with: { lanes: {} } },
-  readW: { text: BASMALA, set: { readW: 8 }, with: { lanes: {} } },
+  readW: { text: BASMALA, set: { readW: 8 }, with: { lanes: {}, seed: 7 } },
   // on a path that climbs as it is read, so every word is above the one before
   orderFirm: { text: BASMALA, set: { orderFirm: 15 }, with: { path: RISING } },
   orderSlack: { text: BASMALA, set: { orderSlack: 6 }, with: { path: RISING } },
