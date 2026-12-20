@@ -170,7 +170,7 @@ describe('the recommended and the chosen alternatives read no worse than today',
     const m = confusionMatrix(thuluth({ ...ROUNDEL_PEN, alts: RECOMMENDED })),
       d = (a: string, b: string, form: Form) => m.find(c => c.form === form && ((c.a === a && c.b === b) || (c.a === b && c.b === a)))!.d; // prettier-ignore
     expect(d('م', 'ه', 'ini')).toBeGreaterThan(0.33); // 0.513 today: the round mim is nearer the heh, still clear of it
-    expect(d('ف', 'م', 'ini')).toBeGreaterThan(0.38); // 0.568 today
+    expect(d('ف', 'م', 'ini')).toBeGreaterThan(0.33); // 0.568 then; 0.366 since the drafted initial fa (20 December)
     expect(d('م', 'ه', 'med')).toBeGreaterThan(0.4); // 0.248 today
     expect(d('ف', 'م', 'med')).toBeGreaterThan(0.4); // 0.280 today
     expect(d('ح', 'ع', 'med')).toBeGreaterThan(0.5);
@@ -319,16 +319,21 @@ describe('the redrawn set (alts.redrawn), for the dense roundels', () => {
 });
 
 describe('the default drafts (owner, 20 December 2026)', () => {
-  it('are the final mim and the tah; none gives the letters of before, and other letters are as they were', () => {
+  it('are the final mim, the tah and the second wave; none gives the letters of before; others are as they were', () => {
     const now = thuluth(ROUNDEL_PEN),
       before = thuluth({ ...ROUNDEL_PEN, alts: { drafts: [] } }),
-      named = thuluth({ ...ROUNDEL_PEN, alts: { drafts: ['mim-fin', 'tah'] } });
+      named = thuluth({
+        ...ROUNDEL_PEN,
+        alts: { drafts: ['mim-fin', 'tah', 'fa-ini', 'heh-ini', 'fa-med', 'mim-med'] },
+      });
     expect(now.table).toEqual(named.table);
     expect(now.glyphFor('م', 'fin')).not.toEqual(before.glyphFor('م', 'fin'));
     // the isolated mim, drawn as the final one, keeps its form
     expect(now.glyphFor('م', 'iso')).toEqual(before.glyphFor('م', 'iso'));
     expect(now.glyphFor('ط', 'ini')).not.toEqual(before.glyphFor('ط', 'ini'));
     expect(now.glyphFor('ط', 'med')).not.toEqual(before.glyphFor('ط', 'med'));
+    // fa and qaf share the second wave's drawings
+    for (const f of ['ini', 'med'] as const) expect(now.glyphFor('ق', f)!.s).toEqual(now.glyphFor('ف', f)!.s);
     expect(now.renderLine('زينب')).toBe(before.renderLine('زينب'));
   });
 });

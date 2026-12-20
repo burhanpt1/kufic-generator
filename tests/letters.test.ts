@@ -208,6 +208,9 @@ describe('letter sheets', () => {
       ['heh-ini', 'initial heh\neyes parted', [['ه', 'ini']], ['هو', 'هذا', 'هم', 'هي']],
       ['fa-med', 'medial fa, qaf\nhead raised, eye open', [['ف', 'med'], ['ق', 'med']], ['سفر', 'نقل', 'يفتح', 'يقيم']],
       ['mim-med', 'medial mim\neye open below', [['م', 'med']], ['سمع', 'علمت', 'شمس', 'يمين']],
+      ['tah-end', 'tah, iso and fin\nmatching the new tah', [['ط', 'iso'], ['ط', 'fin']], ['خط', 'ربط', 'شرط', 'نشاط']],
+      ['hah-narrow', 'hah, ini and med\nnarrower head', [['ح', 'ini'], ['ح', 'med']], ['حسن', 'جمل', 'بحر', 'سحر']],
+      ['qaf-eye', 'qaf, fin and iso\neye open', [['ق', 'fin'], ['ق', 'iso']], ['حق', 'شرق', 'عشق', 'ورق']],
     ]; // prettier-ignore
     for (const pen of ['roundel', 'line'] as const) {
       const cur = engine(pen, { drafts: [] }),

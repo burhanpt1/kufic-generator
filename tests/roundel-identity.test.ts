@@ -30,23 +30,23 @@ const BASMALA = 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّح
   RICH: RoundelOptions = { ...PEN, stack: true, nest: true, cradle: true, emph: 'ب', noRise: true, topFirst: true, ceiling: true, fillTarget: 0.5, oval: 1.3 }; // prettier-ignore
 
 const COMPOSED: [string, string, RoundelOptions, string][] = [
-  ['free', BASMALA, PEN, 'bf03bb194f675570'],
-  ['free, every rule', BASMALA, RICH, '3e37964d6f088a67'],
-  ['girift', SALAWAT, { ...PEN, girift: 0.04, merge: true, stack: true, learnedStack: true }, '4b43d8e8db34fc90'],
-  ['fitted lanes', BASMALA, { ...PEN, lanes: {} }, '26456311f668c2ff'],
-  ['lanes in a pear', SALAWAT, { ...PEN, lanes: {}, field: 'pear', stack: true }, 'c51a83064e3452d4'],
-  ['a path (stag2)', BASMALA, { ...PEN, path: 'stag2' }, '9e07f742f15dc1ef'],
-  ['a path (calliar4)', SALAWAT, { ...PEN, path: 'calliar4', stack: true }, 'c637b8ba93191d05'],
-  ['ruled', BASMALA, { ...PEN, ruled: true }, '1e1c3d3aab0f8304'],
-  ['ruled, with riders and stacks', SALAWAT, { ...PEN, ruled: { anchors: true }, stack: true, nest: true, oval: 1.3 }, '6fdb5f1619c748f2'],
-  ['ruled in a tulip', BASMALA, { ...PEN, ruled: { anchors: true, lines: 3 }, field: 'tulip', stack: true }, '08a37e0e8d24281c'],
-  ['two names', 'زينب قصي', { ...PEN, companion: 'سنة', stack: true }, '73397e4949f6bfd0'],
-  ['one name', 'محمد', {}, 'a737cdab69581cee'],
+  ['free', BASMALA, PEN, 'd737bde095d66a96'],
+  ['free, every rule', BASMALA, RICH, '8a7cd8da348cb1bd'],
+  ['girift', SALAWAT, { ...PEN, girift: 0.04, merge: true, stack: true, learnedStack: true }, '35ff7819abaf5229'],
+  ['fitted lanes', BASMALA, { ...PEN, lanes: {} }, '9645b2b9b60d6fac'],
+  ['lanes in a pear', SALAWAT, { ...PEN, lanes: {}, field: 'pear', stack: true }, '023358b73dcc695d'],
+  ['a path (stag2)', BASMALA, { ...PEN, path: 'stag2' }, 'eb3450e5e11c79b5'],
+  ['a path (calliar4)', SALAWAT, { ...PEN, path: 'calliar4', stack: true }, '1b97a0cb0923028f'],
+  ['ruled', BASMALA, { ...PEN, ruled: true }, '4e52ddcf54126793'],
+  ['ruled, with riders and stacks', SALAWAT, { ...PEN, ruled: { anchors: true }, stack: true, nest: true, oval: 1.3 }, 'f3ce3604e8a74946'],
+  ['ruled in a tulip', BASMALA, { ...PEN, ruled: { anchors: true, lines: 3 }, field: 'tulip', stack: true }, '0bf4c7f001b3f167'],
+  ['two names', 'زينب قصي', { ...PEN, companion: 'سنة', stack: true }, '8869fbb69e46b3be'],
+  ['one name', 'محمد', {}, 'a3093cd060284eb6'],
 ]; // prettier-ignore
 const FINISHED: [string, string, RoundelOptions, Partial<RoundelSpec>, string][] = [
-  ['in a fitted frame', BASMALA, PEN, { frame: {} }, 'ba6428e5ffcc4650'],
-  ['with ornaments and clearance', BASMALA, { ...PEN, lanes: {} }, { frame: { ornaments: true, density: 0.6, markReach: 2.2, clearance: 0.3, markDensity: 0.8, fathaGap: true } }, 'b962a22ba9093d4e'],
-  ['in the composed disc, with a companion', SALAWAT, { ...PEN, ruled: true }, { frame: false, companion: 'سنة' }, 'dc9d012cc9535fe0'],
+  ['in a fitted frame', BASMALA, PEN, { frame: {} }, 'fde244847990628a'],
+  ['with ornaments and clearance', BASMALA, { ...PEN, lanes: {} }, { frame: { ornaments: true, density: 0.6, markReach: 2.2, clearance: 0.3, markDensity: 0.8, fathaGap: true } }, 'a7c0b54394bc58d2'],
+  ['in the composed disc, with a companion', SALAWAT, { ...PEN, ruled: true }, { frame: false, companion: 'سنة' }, '711c73b6a716296e'],
 ]; // prettier-ignore
 
 describe('roundels, to the bit', () => {
@@ -72,6 +72,6 @@ describe('roundels, to the bit', () => {
     });
   it('builds: the path fitted to the text', () => {
     const b = buildRoundel(th, { text: BASMALA, compose: { ...PEN, path: 'auto', tries: 2, iters: 300 }, frame: {} })!;
-    expect(sum(built(b))).toBe('abe73e3b89bf0f1e');
+    expect(sum(built(b))).toBe('79ecd87517fbcc7d');
   });
 }, 300_000);

@@ -39,7 +39,7 @@ export const CASES: Record<string, { text?: string; set: RoundelRecipe; with?: R
   fillTarget: { set: { fillTarget: 0.05 } },
   oval: { set: { oval: 1.6 } },
   emph: { text: 'زينب وقصي', set: { emph: 'ب' }, with: { elongate: true, oval: 1.45, fillTarget: 0.5, iters: 1500 } },
-  tries: { set: { tries: 6 } },
+  tries: { set: { tries: 6 }, with: { seed: 7 } },
   iters: { text: BASMALA, set: { iters: 1500 } },
   seed: { text: BASMALA, set: { seed: 41 } },
   fixed: {

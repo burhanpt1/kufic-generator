@@ -38,7 +38,8 @@ const SPEC: RoundelSpec = {
 };
 const PAINT = { U: 12, field: '#1f3f8f', gold: '#f4f6f7', goldDark: '#16306e', outline: '#16306e', bg: '#f4f6f7', discScale: 1.0, noOutline: true, counters: '#2aa6a0' }; // prettier-ignore
 
-const th = thuluth({ ...ROUNDEL_PEN, great });
+// the lab's cartouche, on the letters of its day (the drafted letters of 20 December redraw its initial qaf)
+const th = thuluth({ ...ROUNDEL_PEN, great, alts: { drafts: [] } });
 const built = buildRoundel(th, SPEC)!;
 const svg = renderRoundel(th, built.r, built.f, PAINT);
 

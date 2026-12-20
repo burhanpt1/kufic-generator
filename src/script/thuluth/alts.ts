@@ -361,13 +361,25 @@ export function altForms(alts: ThuluthAlts, base: Forms, nib = 1.6, body = 1.45)
   const fixed = { ...base };
   for (const [fam, fs] of Object.entries(out) as [Family, Partial<Record<Form, LetterForm>>][])
     fixed[fam] = { ...base[fam], ...fs };
-  // the redrawn set next, so a drafted stem or the name's letters are laid over it
-  if (alts.redrawn) add(REDRAWN_FIXES);
-  if (alts.stems) add(stemForms(alts.stems, fixed, nib, body));
-  if (alts.muhammad) add(muhammadForms(alts.muhammad));
-  // the drafted letters last: each is a whole drawing (a drafted tah keeps its own stem and head under the drafted
-  // stems); unset, the final mim and the tah, the owner's defaults
-  const drafts = alts.drafts ?? DEFAULT_DRAFTS;
-  if (drafts.length) add(draftForms(drafts));
+  // the alternatives asked for by name: the redrawn set, then the drafted stems and the name's letters over it
+  const asked: Forms = {},
+    ask = (f: Forms) => {
+      add(f);
+      for (const [fam, fs] of Object.entries(f) as [Family, Partial<Record<Form, LetterForm>>][])
+        asked[fam] = { ...asked[fam], ...fs };
+    };
+  if (alts.redrawn) ask(REDRAWN_FIXES);
+  if (alts.stems) ask(stemForms(alts.stems, fixed, nib, body));
+  if (alts.muhammad) ask(muhammadForms(alts.muhammad));
+  // the drafted letters last, each a whole drawing. Named, they are laid over everything; the defaults (the owner's,
+  // drafts.ts DEFAULT_DRAFTS) give way where an alternative asked for by name draws the same form (with the drafted
+  // stems the tah is theirs, today's loop under their head; with the name's letters, its mims)
+  if (alts.drafts) add(draftForms(alts.drafts));
+  else {
+    const d = draftForms(DEFAULT_DRAFTS);
+    for (const [fam, fs] of Object.entries(d) as [Family, Partial<Record<Form, LetterForm>>][])
+      for (const [form, g] of Object.entries(fs) as [Form, LetterForm][])
+        if (!asked[fam]?.[form]) out[fam] = { ...out[fam], [form]: g };
+  }
   return out;
 }

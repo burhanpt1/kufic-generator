@@ -153,18 +153,29 @@ What is already done is listed at the end only as milestones; the commit history
     mim/heh 0.25 to 0.29 at the roundel pen; initial fa/heh above 0.3).
 - [r] **Drafts from a letter swarm (20 December), behind `alts.drafts`.** Fifteen designers each redrew one weak form
   with one construction, judged beside today's letter at the roundel and line pens; ten were stopped. The final mim
-  and the tah are the default since the owner chose them the same day (`DEFAULT_DRAFTS`; `drafts: []` gives the
-  letters of before); the rest are off unless named. Sheets: `LETTERS=drafts npx vitest run tests/letters.test.ts`.
+  and the tah, then the second wave's four, are the default since the owner chose them the same day
+  (`DEFAULT_DRAFTS`; `drafts: []` gives the letters of before); the rest are off unless named. An alternative asked
+  for by name (`redrawn`, `stems`, `muhammad`) wins over a default draft on the forms it draws: with the drafted
+  stems the tah is theirs (today's loop under their head), with the name's letters the mims are theirs. Sheets: `LETTERS=drafts npx vitest run tests/letters.test.ts`.
   - [!] With the final mim, one kasra on ruled lines in the vocalised basmala stays on the mim's tail (with innerGap;
     one other is placed that was not, so the four layouts lose as many as before). The kasra wants a seat beside the
     tail, or the tail a little shorter: both change a letter the owner chose. `tests/mark-lift.test.ts` keeps
     measuring the lift on the letters of before.
   - The second wave, the same day, edited today's drawings rather than redrawing them, after the first wave's
-    redrawn ains lost their heads. Proposed, off by default: `fa-ini` (the head on a short neck), `heh-ini` (its eyes
+    redrawn ains lost their heads. Now the default: `fa-ini` (the head on a short neck), `heh-ini` (its eyes
     parted), `fa-med` (the head raised 0.3 on a visible neck, lighter walls, the eye open), `mim-med` (the hanging
     loop larger, its eye open below the line). Fa and qaf share these drawings. Together they take the pairs under
-    0.3 from nine to one (above). Stopped: medial heh (a wider ear read as fa), final and medial ain (no better than
-    today), a second medial fa (the lighter-walled one won).
+    0.3 from nine to one (above). Both fa heads first ended their loop short of the neck, so the eye ran out (in
+    قصي, and at the line and tile pens); each loop now ends on its own stroke. Stopped: medial heh (a wider ear read
+    as fa), final and medial ain (no better than today), a second medial fa (the lighter-walled one won).
+  - The third wave matched the other positions of the letters redrawn and narrowed the widest heads. Proposed, off
+    unless named: `tah-end` (isolated and final tah from the drafted initial and medial: the same loop and stem),
+    `hah-narrow` (initial and medial hah, jim, khah: the head 0.8 as wide, 0.9 as tall), `qaf-eye` (final and
+    isolated qaf: the head larger and lighter, its eye shows). Stopped: final and isolated fa (the head would not
+    open within the height allowed), isolated mim (clearing the isolated heh needed a long diagonal tail), initial mim
+    (closed on the line, it came out a small dark blob; open, an arch), final heh (lower and wider, it read as final
+    ain), and medial heh again: any loop hanging under the line meets medial mim's (0.18 to 0.26), so the next try
+    is an eye that straddles the line.
   - `mim-fin`: a closed round head with an open eye and a long straight tail. The isolated mim keeps today's form: the
     table draws it as the final one, and this head on its own came within 0.22 of the isolated heh.
   - `tah`: initial and medial, a loop on the line with its eye open, the stem from its left at the alif's height

@@ -142,7 +142,7 @@ describe('thuluth rasteriser', () => {
     const fx: { text: string; K: number; x0: number; y1: number; W: number; H: number; scale: number; threshold: number; runs: number[] }[] =
       JSON.parse(readFileSync(join(dir, 'canvas-masks.json'), 'utf8')); // prettier-ignore
     // the rasteriser against the lab's, so on the letters the lab drew: without the audit's corrections
-    const th = thuluth({ ...ROUNDEL_PEN, alts: { fixes: false } });
+    const th = thuluth({ ...ROUNDEL_PEN, alts: { fixes: false, drafts: [] } });
     for (const f of fx) {
       const ref = new Uint8Array(f.W * f.H);
       let i = 0;

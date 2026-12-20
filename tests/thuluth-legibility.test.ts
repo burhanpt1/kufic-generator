@@ -201,9 +201,10 @@ describe('the lab letters stay available', () => {
     // the rebuilt kaf, less the join stub the audit took off its foot (alts.ts kaf-iso)
     expect(now.glyphFor('ك', 'iso')!.s).toHaveLength(3);
     expect(thuluth({ ...ROUNDEL_PEN, alts: { fixes: false } }).glyphFor('ك', 'iso')!.s).toHaveLength(4);
-    // a text with none of the redrawn letters is the lab's, but for the audit's room after an initial qaf
+    // a text with none of the redrawn letters is the lab's, but for the audit's room after an initial qaf and the
+    // drafted initial qaf (drafts.ts)
     expect(lab.renderLine('زينب')).toBe(now.renderLine('زينب'));
-    expect(lab.renderLine('زينب وقصي')).toBe(thuluth({ ...ROUNDEL_PEN, alts: { fixes: false } }).renderLine('زينب وقصي')); // prettier-ignore
+    expect(lab.renderLine('زينب وقصي')).toBe(thuluth({ ...ROUNDEL_PEN, alts: { fixes: false, drafts: [] } }).renderLine('زينب وقصي')); // prettier-ignore
   });
 });
 
