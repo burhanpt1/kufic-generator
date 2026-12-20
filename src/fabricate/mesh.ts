@@ -56,6 +56,37 @@ export function heightmapFromPixels(px: Pixels, o: HeightmapOptions = {}): Heigh
   return { width, height, h, mask, solid };
 }
 
+/** The pixels cropped to the object: the box round every pixel lighter than `floor` (0..1, a relief map's black
+ *  floor), with a margin, so a solid's width is the object's own and not the canvas's. */
+export function cropToObject(px: Pixels, floor = 0.05, margin = 4): Pixels {
+  const { width: W, height: H, data } = px,
+    t = floor * 255;
+  let x0 = W,
+    x1 = -1,
+    y0 = H,
+    y1 = -1;
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4;
+      if (data[i + 3] >= 128 && Math.max(data[i], data[i + 1], data[i + 2]) > t) {
+        x0 = Math.min(x0, x);
+        x1 = Math.max(x1, x);
+        y0 = Math.min(y0, y);
+        y1 = Math.max(y1, y);
+      }
+    }
+  if (x1 < 0) return px;
+  x0 = Math.max(0, x0 - margin);
+  y0 = Math.max(0, y0 - margin);
+  x1 = Math.min(W - 1, x1 + margin);
+  y1 = Math.min(H - 1, y1 + margin);
+  const w = x1 - x0 + 1,
+    h = y1 - y0 + 1,
+    out = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++) out.set(data.subarray(((y + y0) * W + x0) * 4, ((y + y0) * W + x1 + 1) * 4), y * w * 4);
+  return { width: w, height: h, data: out };
+}
+
 function boxBlur(src: Float32Array, w: number, h: number, r: number): Float32Array<ArrayBuffer> {
   const tmp = new Float32Array(src.length),
     out = new Float32Array(src.length);

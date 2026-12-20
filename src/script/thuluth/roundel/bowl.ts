@@ -338,6 +338,17 @@ export interface TailOptions {
   follow?: 'bowl' | 'level';
   /** The bowl's options, so its curve can be foreseen before it is drawn. */
   bowl?: BowlOptions;
+  /** A word's last tail runs on under the next word too, which nests in it. */
+  across?: boolean;
+  /** A word's last tail with nothing nested in it is drawn out this far all the same (pen units; default: left). */
+  free?: number;
+  /** A level course dips by this much at its middle, so the tail swoops (pen units; default 0). */
+  sag?: number;
+  /** A joined letter whose tail runs on under the next word is written with its head, a tooth rising from the join,
+   *  and the tail falls from the top of it (as the free-standing great nun has its head). */
+  head?: boolean;
+  /** Its dots along the drawn-out run, just inside it: 0 the middle, -1 its start, 1 its end (default: left). */
+  dotAt?: number;
 }
 
 /** Draw out the tail of a letter that has the rest of its word nested in it (a ra, a waw) as a long, level stroke
@@ -396,11 +407,19 @@ export function extendTails(th: Thuluth, r: Roundel, o: TailOptions = {}): Round
     const g = r.groups[i],
       P = r.shapes[i].b.placed.filter(isLetter).pop();
     if (!P || !set.includes(P.c)) continue;
-    const after = r.groups
-      .map((_, j) => j)
-      .filter(j => j > i && r.groups[j].word === g.word && !r.groups[j].newWord && !deep(j));
-    if (!after.length) continue;
-    // what nests: the rest of the word's letters, in composition coordinates
+    const last = !r.groups[i + 1] || r.groups[i + 1].word !== g.word,
+      after = r.groups
+        .map((_, j) => j)
+        .filter(
+          j =>
+            j > i &&
+            (r.groups[j].word === g.word
+              ? !r.groups[j].newWord
+              : o.across && last && r.groups[j].word === g.word + 1) &&
+            !deep(j),
+        );
+    if (!after.length && !(o.free && last)) continue;
+    // what nests: the rest of the word's letters (and with `across` the next word), in composition coordinates
     let fx0 = 1e9,
       fy0 = 1e9;
     const nested: [number, number][] = [];
@@ -426,6 +445,11 @@ export function extendTails(th: Thuluth, r: Roundel, o: TailOptions = {}): Round
       // from the bottom of the tail's own curve
       k = pts.reduce((m, q, a) => (q[1] < pts[m][1] ? a : m), 0);
     if (k < 1) continue;
+    if (!after.length) {
+      // a free tail: as if something as long as `free` sat on it, level with its own bottom
+      fx0 = O.x + (pts[k][0] - o.free!) * sc;
+      fy0 = O.y + pts[k][1] * sc + gap;
+    }
     const [xk, yk] = pts[k],
       Ly = Math.min((fy0 - gap - O.y) / sc, yk),
       xe = (fx0 - reach - O.x) / sc;
@@ -433,7 +457,17 @@ export function extendTails(th: Thuluth, r: Roundel, o: TailOptions = {}): Round
     // the tail leaves the letter where its own tail starts to fall, and from there is one curve: down onto its course,
     // along it, and up at its end
     const k0 = Math.max(1, pts.findIndex(q => q[1] < 0) - 1),
-      run = pts[k0][0] - xk + 1.2;
+      // with its head: along from the join, up into the tooth, and the tail falls from its top
+      headed = o.head && P.form === 'fin' && after.some(j => r.groups[j].word !== g.word),
+      lead: SkelPt[] = headed
+        ? [
+            [0, 0, 1],
+            [-0.7, 0.05, 1],
+            [-1.25, 0.55, 0.95],
+            [-1.45, 1.35, 0.7],
+          ]
+        : pts.slice(0, k0 + 1).map(([x, y, w]) => [x, y, w ?? 1] as SkelPt),
+      run = lead[lead.length - 1][0] - xk + 1.2;
     if (xe + 1.4 > xk - run) continue;
     let course: SkelPt[] | null = null;
     if (bo) {
@@ -456,19 +490,27 @@ export function extendTails(th: Thuluth, r: Roundel, o: TailOptions = {}): Round
     if (!course && (o.follow === 'level' || !bo)) {
       // level, if that too keeps clear of the letters that do not nest in it
       const x0 = O.x + (xk - run) * sc,
-        y = O.y + Ly * sc;
-      if (allInk(new Set([i, ...after])).every(([x, y2]) => x < xe || x > x0 || Math.abs(y2 - y) > gap))
-        course = [
-          [xk - run, Ly, 1],
-          [xe + 1.4, Ly - 0.05, 1],
-        ];
+        a = xk - run,
+        e = xe + 1.4,
+        // the course in the letter's units at x: level, or dipping by `sag` at its middle
+        yAt = (x: number) => Ly - (o.sag ?? 0) * Math.sin((Math.PI * (a - x)) / (a - e));
+      if (
+        allInk(new Set([i, ...after])).every(
+          ([x, y2]) => x < O.x + xe * sc || x > x0 || Math.abs(y2 - (O.y + yAt((x - O.x) / sc) * sc)) > gap,
+        )
+      ) {
+        // sampled along its length, so the tail can join it part way
+        const ls: SkelPt[] = [];
+        for (let X = a; X > e; X -= 0.7) ls.push([X, yAt(X), 1]);
+        course = [...ls, [e, Ly - 0.05, 1]];
+      }
     }
     // no clear course: the tail stays as written
     if (!course) continue;
     // onto the course along a cubic that leaves the letter in the direction its tail was going and arrives along the
     // course, joining it a little further on than the drop is deep
-    const [ax, ay] = pts[k0],
-      [bx, by] = pts[k0 + 1] ?? pts[k0],
+    const [ax, ay] = lead[lead.length - 1],
+      [bx, by] = headed ? [ax - 0.3, ay - 1] : (pts[k0 + 1] ?? pts[k0]),
       drop = Math.max(1, ay - course[0][1]),
       j = Math.max(
         1,
@@ -491,13 +533,7 @@ export function extendTails(th: Thuluth, r: Roundel, o: TailOptions = {}): Round
       ];
     });
     const [lx, ly] = course[course.length - 1],
-      tail: SkelPt[] = [
-        ...pts.slice(0, k0 + 1).map(([x, y, w]) => [x, y, w ?? 1] as SkelPt),
-        ...ease,
-        ...course.slice(j),
-        [lx - 1.1, ly + 0.4, 0.6],
-        [lx - 1.5, ly + 1.15, 0.2],
-      ];
+      tail: SkelPt[] = [...lead, ...ease, ...course.slice(j), [lx - 1.1, ly + 0.4, 0.6], [lx - 1.5, ly + 1.15, 0.2]];
     // the tail as it will be drawn keeps a pen's width from every other letter as drawn (but the piece nested right
     // after it, and the great bowl, which is redrawn later); otherwise it stays as written
     const drawn = sampleStroke(
@@ -512,23 +548,38 @@ export function extendTails(th: Thuluth, r: Roundel, o: TailOptions = {}): Round
       );
     if (drawn.some(q => kept.some(([x, y]) => Math.abs(x - q.x) < near && Math.hypot(x - q.x, y - q.y) < near)))
       continue;
-    P.g = { ...P.g, s: P.g.s.map((st, m) => (m === si ? { ...st, pts: tail } : st)) };
+    // with its head, the letter's marks sit at its head (as the great bowl's at its start): the solver sees the head
+    P.g = { ...P.g, s: P.g.s.map((st, m) => (m === si ? { ...st, pts: headed ? lead : tail } : st)) };
     // the drawn stroke: the letter redrawn from where it begins, as one curve with no corners of its own
     const S = r.shapes[i],
       [sx, sy] = pts[0],
       cx = P.ox + sx * sc,
       cy = (P.oy || 0) + sy * sc;
-    // where the letter begins: the first sample there (a loop like the waw's head comes back past its own start)
-    let best = { d: 1e9, si: 0, qi: 0 };
-    S.b.strokes.forEach((st, a) =>
-      st.s.forEach((q, b) => {
-        const d = Math.hypot(q.x - cx, q.y - cy);
-        if (d < best.d - 0.15) best = { d, si: a, qi: b };
-      }),
-    );
+    // where the letter begins: a stroke of its own that starts there (the stroke of the letter before, ending at the
+    // join, is not it), else the first sample there (a loop like the waw's head comes back past its own start)
+    const own = S.b.strokes.findIndex(st2 => st2.s.length && Math.hypot(st2.s[0].x - cx, st2.s[0].y - cy) < 0.3);
+    let best = { d: 1e9, si: Math.max(0, own), qi: 0 };
+    if (own < 0)
+      S.b.strokes.forEach((st, a) =>
+        st.s.forEach((q, b) => {
+          const d = Math.hypot(q.x - cx, q.y - cy);
+          if (d < best.d - 0.15) best = { d, si: a, qi: b };
+        }),
+      );
     const st = S.b.strokes[best.si];
     r.tailsDrawn = (r.tailsDrawn ?? 0) + 1;
     redraw(st, best.qi, tail.map(([x, y, w]) => [P.ox + x * sc, (P.oy || 0) + y * sc, w] as SkelPt), P.li, th.style.tension); // prettier-ignore
+    // its dots on their own side of the run (a ya's below it, a nun's above), at `dotAt` along it
+    const dg = o.dotAt != null ? S.b.dotGroups.find(d => d.li === P.li) : undefined;
+    if (dg) {
+      const nib = th.style.nib,
+        xm = (ax + lx) / 2 + (o.dotAt! * (lx - ax)) / 2,
+        near = course.reduce((m, q) => (Math.abs(q[0] - xm) < Math.abs(m[0] - xm) ? q : m)),
+        dx = P.ox + xm * sc,
+        ly2 = (P.oy || 0) + near[1] * sc,
+        dy = ly2 + (dg.side > 0 ? nib * 1.3 : -nib * 1.5);
+      Object.assign(dg, { x: dx, y: dy, x0: dx - 1, x1: dx + 1, top: ly2 + nib * 0.5, bot: ly2 - nib * 0.5 });
+    }
   }
   return r;
 }

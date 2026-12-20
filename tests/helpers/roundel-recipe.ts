@@ -79,6 +79,10 @@ export const CASES: Record<string, { text?: string; set: RoundelRecipe; with?: R
   // without الله, whose marks its ligature draws
   fathaGap: { text: 'نُورُ السَّمَاوَاتِ وَالْأَرْضِ', set: { fathaGap: true }, with: { iters: 1500 } },
   pockets: { set: { pockets: false }, with: { ornaments: true, density: 1 } },
+  // (as in the Ali Asghar showpiece: أصغر on the drawn-out join of علي's lam and ya)
+  seat: { text: 'علي أصغر', set: { seat: [{ word: 1, on: 0, at: 2 }] }, with: { elongate: true, kashLengths: [13, 17, 21], iters: 1500 } }, // prettier-ignore
+  // (the seat holds أصغر on the elongation, so its length shows)
+  kashLengths: { text: 'علي أصغر', set: { kashLengths: [13, 17, 21] }, with: { elongate: true, seat: [{ word: 1, on: 0, at: 2 }], iters: 1500 } }, // prettier-ignore
   companion: { set: { companion: 'نور' } },
   companionScale: { set: { companionScale: 0.8 }, with: { companion: 'نور' } },
   kernTouch: { text: 'رسول', set: { kernTouch: 20 }, with: { kern: true, nest: true } },

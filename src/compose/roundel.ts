@@ -85,6 +85,8 @@ function setup({ text, recipe, pen, pair }: RoundelRequest) {
     nest: recipe.nest,
     stack: recipe.stack,
     stackAt: recipe.stackAt,
+    seat: recipe.seat,
+    kashLengths: recipe.kashLengths,
     learnedStack: recipe.learnedStack,
     girift: recipe.girift,
     towers: recipe.towers,
@@ -188,13 +190,21 @@ export async function prepareRoundel(q: RoundelRequest, workers: RoundelWorkers)
 function drawingOf(th: Thuluth, b: BuiltRoundel, { text, recipe, counters, pair }: RoundelRequest): RoundelDrawing {
   const art = roundelArt(th, b.r, b.f, { discScale: 1, counters: counters ? '#000000' : undefined }),
     tints = new Map<string, string>();
-  let ink = '';
+  let ink = '',
+    marks = '',
+    lines = '',
+    lineMarks = '';
   // with hairline piercing, each group's letters are a layer of their own, in reading order
   const layers: string[] = [];
   for (const u of art.units) {
-    const d = pathOf(u.polys, art.cx, art.cy);
+    const d = pathOf(u.polys, art.cx, art.cy),
+      // the pen's centreline, for single-line output (a dot is its outline)
+      line = u.centre ? 'M' + u.centre.map(([x, y]) => f3(x - art.cx) + ' ' + f3(art.cy - y)).join('L') : d;
+    if (u.mark) lineMarks += line;
+    else lines += line;
     if (u.tint) tints.set(u.tint, (tints.get(u.tint) || '') + d);
     else if (recipe.hairline && !u.mark && u.gi != null) layers[u.gi] = (layers[u.gi] || '') + d;
+    else if (u.mark) marks += d;
     else ink += d;
   }
   return {
@@ -203,7 +213,11 @@ function drawingOf(th: Thuluth, b: BuiltRoundel, { text, recipe, counters, pair 
     Rf: art.Rf,
     rim: art.rim,
     field: art.field,
-    ink,
+    // the letters first, then the marks (fabricate keeps them apart by markFrom)
+    ink: ink + marks,
+    markFrom: ink.length,
+    lines,
+    lineMarks,
     tints: [...tints].map(([colour, d]) => ({ colour, d })),
     counters: art.counters.map(rs => pathOf(rs, art.cx, art.cy)).join(''),
     ...(pair ? { counterTints: pairCounters(th, b.r, pair, art.cx, art.cy) } : {}),
@@ -261,6 +275,10 @@ function drawMusenna(
     Rf,
     rim: Rf * 0.075,
     ink: pathOf(art.polys, art.cx, art.cy),
+    // the mirrored art comes as ink only: no centrelines, and its marks are not told apart
+    markFrom: Infinity,
+    lines: '',
+    lineMarks: '',
     tints: [],
     counters: '',
     marks: c.f.solved?.count ?? 0,
