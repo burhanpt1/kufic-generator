@@ -24,7 +24,8 @@
     "sweep": "SWEEP=1 vitest run tests/sweep.test.ts",
     "refit": "REFIT=1 vitest run tests/refit.test.ts",
     "lamiah": "LAMIAH=1 vitest run tests/lamiah.test.ts",
-    "ali-asghar": "ALI_ASGHAR=1 vitest run tests/ali-asghar.test.ts"
+    "ali-asghar": "ALI_ASGHAR=1 vitest run tests/ali-asghar.test.ts",
+    "sakan": "SAKAN=1 vitest run tests/sakan.test.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -49,6 +49,7 @@ export const MONO_LIMITS: Record<keyof MonoParams, MonoLimit> = {
   reshape: bool,
   blocks: num(0, 1000),
   words: bool,
+  fill: num(0, Math.SQRT2),
 };
 
 /** One value brought into its range (rounded where an integer is wanted), or undefined if it is of the wrong type. */

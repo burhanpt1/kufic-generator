@@ -70,11 +70,14 @@ export interface MonoParams {
   /** Seals: whole words as a square block of justified lines (wordBlock.ts) instead of the text's distinct
    *  letters interlocked (owner's review: a letter-set seal can't be read). */
   words: boolean;
+  /** Placing it: the block's diagonal as a share of its region's clear circle's diameter (up to 1 in a round region,
+   *  √2 in a square one, whose corners have room). 0 = the block's longer side at 1.35 of the circle's radius. */
+  fill: number;
 }
 export const MONO_DEFAULTS: MonoParams = {
   H: 9, stretch: 4, overlap: 2, nest: true, lines: 0, lineGap: 1, alternate: false, spiralRings: 3, corners: false, core: 'none',
   spineH: 15, flags: 1, loops: 1, loopW: 0.5, armLen: 10, arms: 1, stretchy: true, joins: false, sym: 'none', box: 0.7, share: 2,
-  fourfold: false, dots: false, frame: 'none', seed: 4243, tries: 1, curved: false, reshape: false, blocks: 40, words: true,
+  fourfold: false, dots: false, frame: 'none', seed: 4243, tries: 1, curved: false, reshape: false, blocks: 40, words: true, fill: 0,
 }; // prettier-ignore
 
 export interface MonoStats {
